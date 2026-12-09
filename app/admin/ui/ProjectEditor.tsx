@@ -372,7 +372,7 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
     }
 
     const { error: imageSaveError } = finalRows.length
-      ? await supabase.from("project_images").upsert(finalRows)
+      ? await supabase.from("project_images").upsert(finalRows, { defaultToNull: false })
       : { error: null };
     if (imageSaveError) {
       if (uploadedPaths.length) await supabase.storage.from("portfolio-images").remove(uploadedPaths);
