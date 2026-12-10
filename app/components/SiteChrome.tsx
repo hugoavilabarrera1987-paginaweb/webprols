@@ -419,38 +419,41 @@ export function SiteHeader() {
               );
             })}
           </ul>
-
-          <div className={styles.actions}>
-            <Link href="/contacto" className={styles.cta} onClick={closeMenu}>
-              <span>Solicitar cotización</span>
-              <ArrowUpRight className={styles.ctaArrow} size={17} aria-hidden="true" />
-            </Link>
-            <button
-              type="button"
-              className={`theme-toggle ${styles.themeToggle}`}
-              aria-label="Alternar tema claro u oscuro"
-              title="Cambiar tema"
-              onClick={() => {
-                const root = document.documentElement;
-                const nextTheme = root.classList.contains("dark") ? "light" : "dark";
-                root.classList.toggle("dark", nextTheme === "dark");
-                root.dataset.theme = nextTheme;
-                try {
-                  localStorage.setItem("webprols-theme", nextTheme);
-                } catch (error) {
-                  console.error("No se pudo guardar la preferencia de tema.", error);
-                }
-              }}
-            >
-              <Sun className="theme-icon-sun" size={18} aria-hidden="true" />
-              <Moon className="theme-icon-moon" size={18} aria-hidden="true" />
-            </button>
-            <Link href="/admin/login" className={styles.panel} onClick={closeMenu}>
-              <LayoutDashboard size={16} aria-hidden="true" />
-              <span>Panel</span>
-            </Link>
-          </div>
+          <Link href="/admin/login" className={`${styles.panel} ${styles.drawerPanel}`} onClick={closeMenu}>
+            <LayoutDashboard size={16} aria-hidden="true" />
+            <span>Panel</span>
+          </Link>
         </nav>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={`theme-toggle ${styles.themeToggle}`}
+            aria-label="Alternar tema claro u oscuro"
+            title="Cambiar tema"
+            onClick={() => {
+              const root = document.documentElement;
+              const nextTheme = root.classList.contains("dark") ? "light" : "dark";
+              root.classList.toggle("dark", nextTheme === "dark");
+              root.dataset.theme = nextTheme;
+              try {
+                localStorage.setItem("webprols-theme", nextTheme);
+              } catch (error) {
+                console.error("No se pudo guardar la preferencia de tema.", error);
+              }
+            }}
+          >
+            <Sun className="theme-icon-sun" size={18} aria-hidden="true" />
+            <Moon className="theme-icon-moon" size={18} aria-hidden="true" />
+          </button>
+          <Link href="/contacto" className={styles.cta} onClick={closeMenu}>
+            <span>Solicitar cotización</span>
+            <ArrowUpRight className={styles.ctaArrow} size={17} aria-hidden="true" />
+          </Link>
+          <Link href="/admin/login" className={styles.panel} onClick={closeMenu}>
+            <LayoutDashboard size={16} aria-hidden="true" />
+            <span>Panel</span>
+          </Link>
+        </div>
       </div>
       <span ref={progressRef} aria-hidden="true" className={styles.progress} />
     </header>
