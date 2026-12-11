@@ -31,9 +31,17 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/sanitize-html": "^2.16.2",
+    "cross-spawn": "^7.1.2",
     "eslint": "^9",
     "eslint-config-next": "16.5.1",
+    "flatted": "^3.6.1",
+    "js-yaml": "^4.3.3",
+    "minimatch": "^11.0.12",
     "tailwindcss": "4.3.5",
     "typescript": "^5"
+  },
+  "overrides": {
+    "flatted": "$flatted",
+    "minimatch": "$minimatch"
   }
 }
